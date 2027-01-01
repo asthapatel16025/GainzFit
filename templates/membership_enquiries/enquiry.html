@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Membership Enquiry | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Membership Enquiry</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Submit Enquiry</button>
+</form>
+
+{% endblock %}

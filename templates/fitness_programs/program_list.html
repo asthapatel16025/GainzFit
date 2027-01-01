@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Fitness Programs | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Fitness Programs</h2>
+
+<a href="{% url 'add_program' %}">Add New Program</a>
+
+{% for program in programs %}
+    <div>
+        <h3>{{ program.name }}</h3>
+        <p>{{ program.description }}</p>
+        <p>Duration: {{ program.duration }}</p>
+        <p>Price: ₹{{ program.price }}</p>
+        <p>Trainer: {{ program.trainer|default:"Not Assigned" }}</p>
+    </div>
+{% empty %}
+    <p>No fitness programs available.</p>
+{% endfor %}
+
+{% endblock %}

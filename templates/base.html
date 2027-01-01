@@ -13,6 +13,16 @@
     <header>
         <h1>Gainz Fit</h1>
         <p>Gym and Fitness Management System</p>
+        <nav>
+        <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'member_list' %}" class="{% if request.resolver_match.url_name == 'member_list' or request.resolver_match.url_name == 'add_member' %}active{% endif %}">Members</a>
+        <a href="{% url 'trainer_list' %}" class="{% if request.resolver_match.url_name == 'trainer_list' or request.resolver_match.url_name == 'add_trainer' %}active{% endif %}">Trainers</a>
+        <a href="{% url 'program_list' %}" class="{% if request.resolver_match.url_name == 'program_list' or request.resolver_match.url_name == 'add_program' %}active{% endif %}">Programs</a>
+        <a href="{% url 'membership_enquiry' %}" class="{% if request.resolver_match.url_name == 'membership_enquiry' %}active{% endif %}">Membership</a>
+        <a href="{% url 'gym_tour_list' %}" class="{% if request.resolver_match.url_name == 'gym_tour_list' or request.resolver_match.url_name == 'book_gym_tour' %}active{% endif %}">Gym Tours</a>
+        <a href="{% url 'training_list' %}" class="{% if request.resolver_match.url_name == 'training_list' or request.resolver_match.url_name == 'book_training' %}active{% endif %}">Personal Training</a>
+        <a href="{% url 'gym_information' %}" class="{% if request.resolver_match.url_name == 'gym_information' or request.resolver_match.url_name == 'update_gym_information' %}active{% endif %}">Gym Information</a>
+        </nav>
     </header>
 
     <main>

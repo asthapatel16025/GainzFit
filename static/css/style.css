@@ -29,3 +29,23 @@ footer {
     text-align: center;
     padding: 10px;
 }
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #9ca3af;
+    text-decoration: underline;
+}
+nav a.active {
+    color: red !important;
+    font-weight: bold;
+}

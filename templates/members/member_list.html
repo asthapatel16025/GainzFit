@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Members | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Gym Members</h2>
+
+<a href="{% url 'add_member' %}">Add New Member</a>
+
+{% for member in members %}
+    <div>
+        <h3>{{ member.name }}</h3>
+        <p>Email: {{ member.email }}</p>
+        <p>Phone: {{ member.phone }}</p>
+        <p>Status: {{ member.is_active }}</p>
+    </div>
+{% empty %}
+    <p>No members registered yet.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Gym Information | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Gym Information</h2>
+
+{% if information %}
+    <h3>{{ information.gym_name }}</h3>
+    <p>Address: {{ information.address }}</p>
+    <p>Phone: {{ information.phone }}</p>
+    <p>Email: {{ information.email }}</p>
+    <p>{{ information.description }}</p>
+    <p>Opening: {{ information.opening_time }}</p>
+    <p>Closing: {{ information.closing_time }}</p>
+{% else %}
+    <p>Gym information has not been added yet.</p>
+{% endif %}
+
+<a href="{% url 'update_gym_information' %}">Update Information</a>
+
+{% endblock %}

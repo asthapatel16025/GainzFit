@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Personal Training | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Personal Training Sessions</h2>
+
+<a href="{% url 'book_training' %}">Book Training Session</a>
+
+{% for session in sessions %}
+    <div>
+        <h3>{{ session.member.name }}</h3>
+        <p>Trainer: {{ session.trainer.name }}</p>
+        <p>Date: {{ session.session_date }}</p>
+        <p>Time: {{ session.session_time }}</p>
+        <p>Duration: {{ session.duration }} minutes</p>
+        <p>Status: {{ session.status }}</p>
+    </div>
+{% empty %}
+    <p>No training sessions available.</p>
+{% endfor %}
+
+{% endblock %}

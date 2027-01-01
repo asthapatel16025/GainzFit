@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Gym Information | Gainz Fit{% endblock %}
+
+{% block content %}
+
+<h2>Update Gym Information</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Save Information</button>
+</form>
+
+{% endblock %}
