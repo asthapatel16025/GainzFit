@@ -1,17 +1,21 @@
 {% extends 'base.html' %}
-
 {% block title %}Add Member | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>MEMBER MANAGEMENT</span>
+        <h2>Add New Member</h2>
+        <p>Register a new member at Gainz Fit.</p>
+    </div>
 
-<h2>Add New Member</h2>
-
-<form method="POST">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">Save Member</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Member →</button>
+        </form>
+        <a href="{% url 'member_list' %}" class="back-link">← Back to Members</a>
+    </div>
+</div>
 {% endblock %}

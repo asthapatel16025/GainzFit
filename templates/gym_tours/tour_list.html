@@ -3,21 +3,42 @@
 {% block title %}Gym Tours | Gainz Fit{% endblock %}
 
 {% block content %}
-
-<h2>Gym Tour Requests</h2>
-
-<a href="{% url 'book_gym_tour' %}">Book a Gym Tour</a>
-
-{% for tour in tours %}
+<section class="page-heading">
     <div>
-        <h3>{{ tour.name }}</h3>
-        <p>Email: {{ tour.email }}</p>
-        <p>Phone: {{ tour.phone }}</p>
-        <p>Preferred Date: {{ tour.preferred_date }}</p>
-        <p>Status: {{ tour.status }}</p>
+        <h2>Gym Tour Bookings</h2>
+        <p>View and manage all scheduled gym tour requests.</p>
     </div>
-{% empty %}
-    <p>No gym tour requests available.</p>
-{% endfor %}
+    <a href="{% url 'book_gym_tour' %}" class="add-btn">+ Book a Gym Tour</a>
+</section>
 
+<div class="tour-grid">
+    {% for tour in tours %}
+    <div class="tour-card">
+        <div class="tour-icon">🏋️</div>
+
+        <h3>{{ tour.name }}</h3>
+
+        <p><strong>Email:</strong> {{ tour.email }}</p>
+        <p><strong>Phone:</strong> {{ tour.phone }}</p>
+        <p><strong>Preferred Date:</strong> {{ tour.preferred_date }}</p>
+
+        {% if tour.message %}
+        <p class="tour-message">{{ tour.message }}</p>
+        {% endif %}
+
+        <span class="status-badge
+            {% if tour.status == 'Approved' %}active-status
+            {% elif tour.status == 'Rejected' %}inactive-status
+            {% endif %}">
+            {{ tour.status }}
+        </span>
+    </div>
+
+    {% empty %}
+    <div class="empty-message">
+        <h3>No Gym Tour Bookings</h3>
+        <p>There are no gym tour requests yet.</p>
+    </div>
+    {% endfor %}
+</div>
 {% endblock %}

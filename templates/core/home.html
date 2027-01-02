@@ -4,6 +4,106 @@
 {% block title %}Home | Gainz Fit{% endblock %}
 
 {% block content %}
-    <h1>Welcome to Gainz Fit</h1>
-    <p>Gym and Fitness Management System</p>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <p class="hero-tag">WELCOME TO GAINZ FIT</p>
+
+        <h1>Transform Your Body.<br>
+            <span>Transform Your Life.</span>
+        </h1>
+
+        <h3>Gym and Fitness Management System</h3>
+
+        <p class="hero-description">
+            Join our fitness community and take the first step
+            towards a healthier, stronger you.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'membership_enquiry' %}" class="primary-btn">
+                Join Now →
+            </a>
+
+            <a href="{% url 'program_list' %}" class="secondary-btn">
+                Explore Programs
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Gym Features Section -->
+<section class="features-section">
+
+    <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Expert Trainers</h3>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🏋️</div>
+        <h3>Modern Equipment</h3>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Fitness Programs</h3>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Membership Benefits</h3>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">⭐</div>
+        <h3>Supportive Community</h3>
+    </div>
+
+</section>
+
+
+<!-- Our Services Section -->
+<section class="services-section">
+
+    <h2>Our Services</h2>
+
+    <div class="services-container">
+
+        <a href="{% url 'membership_enquiry' %}" class="service-card">
+            <div class="service-image membership-image"></div>
+            <div class="service-info">
+                <h3>Membership</h3>
+                <span>Explore →</span>
+            </div>
+        </a>
+
+        <a href="{% url 'training_list' %}" class="service-card">
+            <div class="service-image training-image"></div>
+            <div class="service-info">
+                <h3>Personal Training</h3>
+                <span>Explore →</span>
+            </div>
+        </a>
+
+        <a href="{% url 'gym_tour_list' %}" class="service-card">
+            <div class="service-image tour-image"></div>
+            <div class="service-info">
+                <h3>Gym Tours</h3>
+                <span>Explore →</span>
+            </div>
+        </a>
+
+        <a href="{% url 'program_list' %}" class="service-card">
+            <div class="service-image program-image"></div>
+            <div class="service-info">
+                <h3>Fitness Programs</h3>
+                <span>Explore →</span>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}

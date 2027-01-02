@@ -1,18 +1,29 @@
 {% extends 'base.html' %}
-
 {% block title %}Register | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Create Account</h2>
+<div class="auth-container">
+    <div class="auth-card">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+        <div class="auth-logo">GF</div>
 
-    <button type="submit">Register</button>
-</form>
+        <h2>Create Account</h2>
+        <p>Join the Gainz Fit community.</p>
 
-<p>Already registered? <a href="{% url 'login' %}">Login</a></p>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Create Account →</button>
+        </form>
+
+        <div class="auth-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login Here</a>
+        </div>
+
+    </div>
+</div>
 
 {% endblock %}

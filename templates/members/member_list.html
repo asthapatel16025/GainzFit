@@ -1,22 +1,55 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Members | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Gym Members</h2>
-
-<a href="{% url 'add_member' %}">Add New Member</a>
-
-{% for member in members %}
+<section class="page-heading">
     <div>
-        <h3>{{ member.name }}</h3>
-        <p>Email: {{ member.email }}</p>
-        <p>Phone: {{ member.phone }}</p>
-        <p>Status: {{ member.is_active }}</p>
+        <h2>Our Gym Members</h2>
+        <p>Manage and view all registered gym members.</p>
     </div>
-{% empty %}
-    <p>No members registered yet.</p>
-{% endfor %}
+
+    <a href="{% url 'add_member' %}" class="add-btn">
+        + Add New Member
+    </a>
+</section>
+
+<div class="member-grid">
+
+    {% for member in members %}
+
+    <div class="member-card">
+
+        <div class="member-avatar">
+            {{ member.name|first|upper }}
+        </div>
+
+        <h3>{{ member.name }}</h3>
+
+        <p><strong>Email:</strong> {{ member.email }}</p>
+        <p><strong>Phone:</strong> {{ member.phone }}</p>
+
+        <span class="status-badge {% if member.is_active %}active-status{% else %}inactive-status{% endif %}">
+            {% if member.is_active %}
+                Active Member
+            {% else %}
+                Inactive Member
+            {% endif %}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-message">
+        <h3>No Members Found</h3>
+        <p>Add your first gym member to get started.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}

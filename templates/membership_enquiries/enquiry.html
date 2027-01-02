@@ -1,17 +1,40 @@
 {% extends 'base.html' %}
-
-{% block title %}Membership Enquiry | Gainz Fit{% endblock %}
+{% block title %}Membership | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Membership Enquiry</h2>
+<div class="enquiry-container">
 
-<form method="POST">
-    {% csrf_token %}
+    <div class="enquiry-info">
+        <span class="enquiry-tag">START YOUR FITNESS JOURNEY</span>
 
-    {{ form.as_p }}
+        <h2>Become a Part of <span>Gainz Fit</span></h2>
 
-    <button type="submit">Submit Enquiry</button>
-</form>
+        <p>
+            Take the first step towards a healthier lifestyle.
+            Fill out the membership enquiry form and our team
+            will contact you soon.
+        </p>
+
+        <div class="enquiry-benefits">
+            <p>🏋️ Professional Fitness Guidance</p>
+            <p>💪 Personal Training Support</p>
+            <p>❤️ Fitness Programs for Everyone</p>
+        </div>
+    </div>
+
+    <div class="enquiry-form-card">
+        <h2>Membership Enquiry</h2>
+        <p>Enter your details below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Submit Enquiry →</button>
+        </form>
+    </div>
+
+</div>
 
 {% endblock %}

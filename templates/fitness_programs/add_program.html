@@ -1,16 +1,21 @@
 {% extends 'base.html' %}
-
-{% block title %}Add Fitness Program | Gainz Fit{% endblock %}
+{% block title %}Add Program | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>FITNESS PROGRAMS</span>
+        <h2>Add New Program</h2>
+        <p>Create a new fitness program for members.</p>
+    </div>
 
-<h2>Add Fitness Program</h2>
-
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-
-    <button type="submit">Save Program</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Program →</button>
+        </form>
+        <a href="{% url 'program_list' %}" class="back-link">← Back to Programs</a>
+    </div>
+</div>
 {% endblock %}

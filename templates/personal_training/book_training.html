@@ -1,17 +1,21 @@
 {% extends 'base.html' %}
-
 {% block title %}Book Training | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>PERSONAL FITNESS</span>
+        <h2>Book Personal Training</h2>
+        <p>Schedule your personal training session.</p>
+    </div>
 
-<h2>Book Personal Training</h2>
-
-<form method="POST">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">Book Session</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Book Training →</button>
+        </form>
+        <a href="{% url 'training_list' %}" class="back-link">← Back to Training</a>
+    </div>
+</div>
 {% endblock %}

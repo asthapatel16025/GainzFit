@@ -1,17 +1,21 @@
 {% extends 'base.html' %}
-
 {% block title %}Book Gym Tour | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>VISIT GAINZ FIT</span>
+        <h2>Book a Gym Tour</h2>
+        <p>Schedule a visit and explore our fitness facilities.</p>
+    </div>
 
-<h2>Book a Gym Tour</h2>
-
-<form method="POST">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">Submit Request</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Book Gym Tour →</button>
+        </form>
+        <a href="{% url 'gym_tour_list' %}" class="back-link">← Back to Gym Tours</a>
+    </div>
+</div>
 {% endblock %}

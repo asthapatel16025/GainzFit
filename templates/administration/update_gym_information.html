@@ -1,16 +1,21 @@
 {% extends 'base.html' %}
-
 {% block title %}Update Gym Information | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>GYM ADMINISTRATION</span>
+        <h2>Update Gym Information</h2>
+        <p>Manage your gym's contact and business information.</p>
+    </div>
 
-<h2>Update Gym Information</h2>
-
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-
-    <button type="submit">Save Information</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Update Information →</button>
+        </form>
+        <a href="{% url 'gym_information' %}" class="back-link">← Back to Gym Information</a>
+    </div>
+</div>
 {% endblock %}

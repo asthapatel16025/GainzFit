@@ -1,17 +1,21 @@
 {% extends 'base.html' %}
-
 {% block title %}Add Trainer | Gainz Fit{% endblock %}
 
 {% block content %}
+<div class="form-page">
+    <div class="form-page-heading">
+        <span>TRAINER MANAGEMENT</span>
+        <h2>Add New Trainer</h2>
+        <p>Register a professional fitness trainer.</p>
+    </div>
 
-<h2>Register New Trainer</h2>
-
-<form method="POST">
-    {% csrf_token %}
-
-    {{ form.as_p }}
-
-    <button type="submit">Save Trainer</button>
-</form>
-
+    <div class="form-page-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Trainer →</button>
+        </form>
+        <a href="{% url 'trainer_list' %}" class="back-link">← Back to Trainers</a>
+    </div>
+</div>
 {% endblock %}

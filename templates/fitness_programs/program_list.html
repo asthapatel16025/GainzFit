@@ -1,23 +1,68 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Fitness Programs | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Fitness Programs</h2>
-
-<a href="{% url 'add_program' %}">Add New Program</a>
-
-{% for program in programs %}
+<section class="page-heading">
     <div>
-        <h3>{{ program.name }}</h3>
-        <p>{{ program.description }}</p>
-        <p>Duration: {{ program.duration }}</p>
-        <p>Price: ₹{{ program.price }}</p>
-        <p>Trainer: {{ program.trainer|default:"Not Assigned" }}</p>
+        <h2>Our Fitness Programs</h2>
+        <p>Choose the right fitness program for your goals.</p>
     </div>
-{% empty %}
-    <p>No fitness programs available.</p>
-{% endfor %}
+
+    <a href="{% url 'add_program' %}" class="add-btn">
+        + Add New Program
+    </a>
+</section>
+
+<div class="program-grid">
+
+    {% for program in programs %}
+
+    <div class="program-card">
+
+        <div class="program-icon">🏋️</div>
+
+        <h3>{{ program.name }}</h3>
+
+        <p class="program-description">
+            {{ program.description }}
+        </p>
+
+        <div class="program-details">
+            <p><strong>Duration:</strong> {{ program.duration }}</p>
+            <p><strong>Price:</strong> ₹{{ program.price }}</p>
+
+            <p>
+                <strong>Trainer:</strong>
+                {% if program.trainer %}
+                    {{ program.trainer.name }}
+                {% else %}
+                    Not Assigned
+                {% endif %}
+            </p>
+        </div>
+
+        <span class="status-badge {% if program.is_active %}active-status{% else %}inactive-status{% endif %}">
+            {% if program.is_active %}
+                Active Program
+            {% else %}
+                Inactive Program
+            {% endif %}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-message">
+        <h3>No Programs Available</h3>
+        <p>Add your first fitness program.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}

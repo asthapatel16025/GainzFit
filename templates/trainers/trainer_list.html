@@ -1,24 +1,64 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Trainers | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Our Trainers</h2>
-
-<a href="{% url 'add_trainer' %}">Add New Trainer</a>
-
-{% for trainer in trainers %}
+<section class="page-heading">
     <div>
-        <h3>{{ trainer.name }}</h3>
-        <p>Email: {{ trainer.email }}</p>
-        <p>Phone: {{ trainer.phone }}</p>
-        <p>Specialization: {{ trainer.specialization }}</p>
-        <p>Experience: {{ trainer.experience }} years</p>
-        <p>Active: {{ trainer.is_active }}</p>
+        <h2>Our Expert Trainers</h2>
+        <p>Meet our professional fitness trainers.</p>
     </div>
-{% empty %}
-    <p>No trainers registered yet.</p>
-{% endfor %}
+
+    <a href="{% url 'add_trainer' %}" class="add-btn">
+        + Add New Trainer
+    </a>
+</section>
+
+<div class="trainer-grid">
+
+    {% for trainer in trainers %}
+
+    <div class="trainer-card">
+
+        <div class="trainer-avatar">
+            {{ trainer.name|first|upper }}
+        </div>
+
+        <h3>{{ trainer.name }}</h3>
+
+        <span class="specialization">
+            {{ trainer.specialization }}
+        </span>
+
+        <p><strong>Email:</strong> {{ trainer.email }}</p>
+        <p><strong>Phone:</strong> {{ trainer.phone }}</p>
+        <p><strong>Experience:</strong> {{ trainer.experience }} Years</p>
+
+        {% if trainer.bio %}
+            <p class="trainer-bio">{{ trainer.bio }}</p>
+        {% endif %}
+
+        <span class="status-badge {% if trainer.is_active %}active-status{% else %}inactive-status{% endif %}">
+            {% if trainer.is_active %}
+                Active Trainer
+            {% else %}
+                Inactive Trainer
+            {% endif %}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-message">
+        <h3>No Trainers Found</h3>
+        <p>Add your first trainer to get started.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}

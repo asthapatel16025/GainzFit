@@ -1,24 +1,47 @@
 {% extends 'base.html' %}
-
 {% block title %}Personal Training | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Personal Training Sessions</h2>
-
-<a href="{% url 'book_training' %}">Book Training Session</a>
-
-{% for session in sessions %}
+<section class="page-heading">
     <div>
-        <h3>{{ session.member.name }}</h3>
-        <p>Trainer: {{ session.trainer.name }}</p>
-        <p>Date: {{ session.session_date }}</p>
-        <p>Time: {{ session.session_time }}</p>
-        <p>Duration: {{ session.duration }} minutes</p>
-        <p>Status: {{ session.status }}</p>
+        <h2>Personal Training Sessions</h2>
+        <p>View and manage personal training bookings.</p>
     </div>
-{% empty %}
-    <p>No training sessions available.</p>
-{% endfor %}
+
+    <a href="{% url 'book_training' %}" class="add-btn">
+        + Book Training
+    </a>
+</section>
+
+<div class="training-grid">
+    {% for training in trainings %}
+    <div class="training-card">
+
+        <div class="training-icon">🏋️</div>
+
+        <h3>{{ training.member.name }}</h3>
+
+        <p><strong>Trainer:</strong> {{ training.trainer.name }}</p>
+        <p><strong>Session Date:</strong> {{ training.session_date }}</p>
+        <p><strong>Session Time:</strong> {{ training.session_time }}</p>
+        <p><strong>Duration:</strong> {{ training.duration }} Minutes</p>
+
+        {% if training.goals %}
+        <p><strong>Fitness Goals:</strong> {{ training.goals }}</p>
+        {% endif %}
+
+        <span class="status-badge">
+            {{ training.status }}
+        </span>
+
+    </div>
+    {% empty %}
+    <div class="empty-message">
+        <h3>No Training Sessions Found</h3>
+        <p>There are currently no personal training bookings.</p>
+    </div>
+    {% endfor %}
+</div>
 
 {% endblock %}

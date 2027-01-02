@@ -1,23 +1,58 @@
 {% extends 'base.html' %}
-
 {% block title %}Gym Information | Gainz Fit{% endblock %}
 
 {% block content %}
 
-<h2>Gym Information</h2>
+<section class="gym-info-heading">
+    <span>ABOUT OUR GYM</span>
+    <h2>Welcome to Gainz Fit</h2>
+    <p>Everything you need to know about our fitness center.</p>
+</section>
 
-{% if information %}
-    <h3>{{ information.gym_name }}</h3>
-    <p>Address: {{ information.address }}</p>
-    <p>Phone: {{ information.phone }}</p>
-    <p>Email: {{ information.email }}</p>
-    <p>{{ information.description }}</p>
-    <p>Opening: {{ information.opening_time }}</p>
-    <p>Closing: {{ information.closing_time }}</p>
+{% if gym %}
+<div class="gym-info-container">
+
+    <div class="gym-info-card">
+        <div class="gym-info-icon">🏋️</div>
+        <h3>{{ gym.gym_name }}</h3>
+        <p>{{ gym.description }}</p>
+    </div>
+
+    <div class="gym-info-card">
+        <div class="gym-info-icon">📍</div>
+        <h3>Our Location</h3>
+        <p>{{ gym.address }}</p>
+    </div>
+
+    <div class="gym-info-card">
+        <div class="gym-info-icon">📞</div>
+        <h3>Contact Details</h3>
+        <p>{{ gym.phone }}</p>
+        <p>{{ gym.email }}</p>
+    </div>
+
+    <div class="gym-info-card">
+        <div class="gym-info-icon">⏰</div>
+        <h3>Opening Hours</h3>
+        <p>Opening: {{ gym.opening_time }}</p>
+        <p>Closing: {{ gym.closing_time }}</p>
+    </div>
+
+</div>
+
 {% else %}
-    <p>Gym information has not been added yet.</p>
+<div class="empty-message">
+    <h3>Gym Information Not Available</h3>
+    <p>Please add gym information from the administration panel.</p>
+</div>
 {% endif %}
 
-<a href="{% url 'update_gym_information' %}">Update Information</a>
+{% if user.is_authenticated %}
+<div class="gym-edit-section">
+    <a href="{% url 'update_gym_information' %}" class="add-btn">
+        Edit Gym Information
+    </a>
+</div>
+{% endif %}
 
 {% endblock %}
